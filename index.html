@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* Custom shape animation for the profile image border */
+        .blob-shape {
+            animation: blob 7s infinite alternate;
+        }
+
+        @keyframes blob {
+            0% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+
+            50% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            }
+
+            100% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen flex flex-col relative">
+
+    <!-- Decorative Background Blurs -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-500/20 blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-5%] w-[50%] h-[50%] rounded-full bg-blue-600/20 blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header
+        class="w-full py-6 px-8 md:px-16 flex justify-between items-center z-10 backdrop-blur-md bg-slate-900/50 border-b border-white/5 sticky top-0">
+        <div class="font-bold text-2xl tracking-tighter text-white cursor-pointer hover:opacity-80 transition-opacity">
+            Port<span class="text-brand-400">folio.</span>
+        </div>
+        <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+            <a href="#home" class="hover:text-white transition-colors">Home</a>
+            <a href="#about" class="hover:text-white transition-colors">About</a>
+            <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+            <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-slate-300 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-grow flex items-center justify-center px-8 md:px-16 py-12 md:py-20 z-10" id="home">
+        <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+
+            <!-- Left: Text Content -->
+            <div class="flex flex-col gap-6 order-2 lg:order-1 text-center lg:text-left">
+
+                <!-- Status Pill -->
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 w-fit mx-auto lg:mx-0 shadow-sm backdrop-blur-sm">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                    </span>
+                    <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Available for
+                        work</span>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1]">
+                    Creative <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-500">
+                        Developer
+                    </span>
+                </h1>
+
+                <!-- Subheading / Bio -->
+                <p class="text-lg md:text-xl text-slate-400 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    I build exceptional and accessible digital experiences for the web. Turning complex problems into
+                    beautiful, intuitive designs.
+                </p>
+
+                <!-- Call to Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 mt-6 justify-center lg:justify-start">
+                    <a href="#contact"
+                        class="px-8 py-4 rounded-full bg-brand-500 text-slate-900 font-bold text-center hover:bg-brand-400 transition-all shadow-[0_0_20px_rgba(20,184,166,0.3)] hover:shadow-[0_0_30px_rgba(20,184,166,0.5)] transform hover:-translate-y-1">
+                        Hire Me
+                    </a>
+                    <a href="#projects"
+                        class="group px-8 py-4 rounded-full bg-slate-800/80 text-white font-semibold text-center hover:bg-slate-700 transition-all border border-slate-700 flex items-center justify-center gap-2 backdrop-blur-sm">
+                        View Work
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor"
+                            class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Simple Social Links Bottom -->
+                <div class="flex items-center gap-4 mt-8 justify-center lg:justify-start opacity-70">
+                    <span class="text-sm font-medium text-slate-400 mr-2">Check me out on:</span>
+                    <a href="#" class="text-slate-300 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="text-slate-300 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Image/Visuals -->
+            <div class="order-1 lg:order-2 flex justify-center lg:justify-end relative pb-10 lg:pb-0"
+                style="perspective: 1000px;">
+                <div id="tilt-wrapper"
+                    class="relative w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] transition-transform duration-200 ease-out cursor-pointer"
+                    style="transform-style: preserve-3d;">
+                    <!-- Glowing backplate -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-500 to-blue-600 rounded-[30%_70%_70%_30%/30%_30%_70%_70%] blur-[40px] opacity-40 animate-pulse"
+                        style="transform: translateZ(-20px);">
+                    </div>
+
+                    <!-- Main Image Container -->
+                    <div class="absolute inset-2 bg-slate-800 rounded-[30%_70%_70%_30%/30%_30%_70%_70%] overflow-hidden border border-slate-700/50 shadow-2xl flex items-center justify-center blob-shape"
+                        style="transform: translateZ(20px);">
+                        <!-- Using an Unsplash placeholder image -->
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800&auto=format&fit=crop"
+                            alt="Profile Image"
+                            class="w-full h-full object-cover mix-blend-luminosity hover:mix-blend-normal transition-all duration-700 opacity-90 scale-110">
+                    </div>
+
+                    <!-- 3D floating decorations -->
+                    <div class="absolute -top-4 -right-4 w-10 h-10 bg-brand-400 rounded-full blur-[2px] opacity-60 mix-blend-screen pointer-events-none"
+                        style="transform: translateZ(50px);"></div>
+                    <div class="absolute -bottom-8 left-8 w-16 h-16 bg-blue-500 rounded-full blur-[4px] opacity-40 mix-blend-screen pointer-events-none"
+                        style="transform: translateZ(70px);"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-8 md:px-16 z-10 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center md:text-left mb-16 scroll-reveal" style="perspective: 1000px;">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold text-white mb-4 tilt-element transition-transform duration-300 inline-block origin-left cursor-default">
+                    About <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-500">Me</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-500 to-blue-600 rounded-full mx-auto md:mx-0"></div>
+                <p class="mt-8 text-slate-400 max-w-2xl text-lg font-light leading-relaxed mx-auto md:mx-0">
+                    I am a passionate developer with a deep interest in building modern, interactive, and visually
+                    stunning web applications. My approach combines clean architecture with premium design aesthetics to
+                    craft memorable digital experiences.
+                </p>
+            </div>
+
+            <!-- Features / Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16" style="perspective: 1000px;">
+
+                <!-- Card 1 -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out cursor-pointer h-full"
+                    style="transform-style: preserve-3d; transition-delay: 100ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl rounded-3xl p-8 border border-slate-700/50 hover:border-brand-500/50 transition-colors duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <!-- Glow effect -->
+                        <div
+                            class="absolute -top-10 -right-10 w-40 h-40 bg-brand-500/20 rounded-full blur-[40px] transition-all group-hover:scale-150 group-hover:bg-brand-500/30 opacity-50">
+                        </div>
+
+                        <div class="bg-slate-900/80 w-14 h-14 rounded-2xl flex items-center justify-center mb-8 shadow-inner border border-slate-700/50 group-hover:border-brand-500/50 transition-colors"
+                            style="transform: translateZ(40px);">
+                            <svg class="w-7 h-7 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 tracking-tight"
+                            style="transform: translateZ(30px);">Frontend Engineering</h3>
+                        <p class="text-slate-400 font-light text-[15px] leading-relaxed"
+                            style="transform: translateZ(20px);">
+                            Crafting responsive, accessible, and performant user interfaces using modern JavaScript
+                            frameworks and scalable architecture.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out cursor-pointer h-full"
+                    style="transform-style: preserve-3d; transition-delay: 200ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl rounded-3xl p-8 border border-slate-700/50 hover:border-blue-500/50 transition-colors duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <div
+                            class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/20 rounded-full blur-[40px] transition-all group-hover:scale-150 group-hover:bg-blue-500/30 opacity-50">
+                        </div>
+
+                        <div class="bg-slate-900/80 w-14 h-14 rounded-2xl flex items-center justify-center mb-8 shadow-inner border border-slate-700/50 group-hover:border-blue-500/50 transition-colors"
+                            style="transform: translateZ(40px);">
+                            <svg class="w-7 h-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 tracking-tight"
+                            style="transform: translateZ(30px);">UI/UX Integration</h3>
+                        <p class="text-slate-400 font-light text-[15px] leading-relaxed"
+                            style="transform: translateZ(20px);">
+                            Translating beautiful design concepts into rich, interactive, and functional code with a
+                            meticulous eye for detail.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out cursor-pointer h-full"
+                    style="transform-style: preserve-3d; transition-delay: 300ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl rounded-3xl p-8 border border-slate-700/50 hover:border-purple-500/50 transition-colors duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <div
+                            class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500/20 rounded-full blur-[40px] transition-all group-hover:scale-150 group-hover:bg-purple-500/30 opacity-50">
+                        </div>
+
+                        <div class="bg-slate-900/80 w-14 h-14 rounded-2xl flex items-center justify-center mb-8 shadow-inner border border-slate-700/50 group-hover:border-purple-500/50 transition-colors"
+                            style="transform: translateZ(40px);">
+                            <svg class="w-7 h-7 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 tracking-tight"
+                            style="transform: translateZ(30px);">Performance Optics</h3>
+                        <p class="text-slate-400 font-light text-[15px] leading-relaxed"
+                            style="transform: translateZ(20px);">
+                            Optimizing web pages for lightning-fast speeds and buttery-smooth 60fps animations across
+                            all modern devices.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics/Experience bar -->
+            <div class="scroll-reveal bg-slate-800/40 border border-slate-700/50 rounded-3xl py-10 px-6 sm:px-12 flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-700/50 shadow-2xl backdrop-blur-xl relative overflow-hidden"
+                style="perspective: 1000px; transition-delay: 400ms;">
+                <!-- Decorative subtle line -->
+                <div
+                    class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-500/30 to-transparent">
+                </div>
+
+                <div class="flex-1 text-center py-6 md:py-4 tilt-element transition-transform duration-300 ease-out cursor-default"
+                    style="transform-style: preserve-3d;">
+                    <h4 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-400"
+                        style="transform: translateZ(30px);">5+</h4>
+                    <p class="text-sm text-brand-400 font-bold uppercase tracking-[0.2em] mt-3"
+                        style="transform: translateZ(15px);">Years Experience</p>
+                </div>
+                <div class="flex-1 text-center py-6 md:py-4 tilt-element transition-transform duration-300 ease-out cursor-default"
+                    style="transform-style: preserve-3d;">
+                    <h4 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-400"
+                        style="transform: translateZ(30px);">50+</h4>
+                    <p class="text-sm text-blue-400 font-bold uppercase tracking-[0.2em] mt-3"
+                        style="transform: translateZ(15px);">Projects Done</p>
+                </div>
+                <div class="flex-1 text-center py-6 md:py-4 tilt-element transition-transform duration-300 ease-out cursor-default"
+                    style="transform-style: preserve-3d;">
+                    <h4 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-400"
+                        style="transform: translateZ(30px);">100%</h4>
+                    <p class="text-sm text-purple-400 font-bold uppercase tracking-[0.2em] mt-3"
+                        style="transform: translateZ(15px);">Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Blurs for About section -->
+        <div class="absolute w-full h-full overflow-hidden -z-10 pointer-events-none top-0 left-0">
+            <div class="absolute top-[30%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-500/10 blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] rounded-full bg-blue-600/10 blur-[120px]">
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-8 md:px-16 z-10 relative overflow-hidden bg-slate-900/40">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 scroll-reveal" style="perspective: 1000px;">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold text-white mb-4 tilt-element transition-transform duration-300 inline-block origin-bottom cursor-default">
+                    Tech <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-500">Arsenal</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-500 to-blue-600 rounded-full mx-auto"></div>
+                <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                    A comprehensive toolkit built over years of experience. Here is a breakdown of the technologies and
+                    tools I use to bring ideas to life.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+                <!-- Left Column: Frontend & Backend -->
+                <div class="flex flex-col gap-8">
+
+                    <!-- Frontend Skills -->
+                    <div
+                        class="scroll-reveal bg-slate-800/40 backdrop-blur-xl rounded-3xl p-8 border border-slate-700/50 hover:border-brand-500/50 transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-brand-500/20 flex items-center justify-center border border-brand-500/30">
+                                <svg class="w-6 h-6 text-brand-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white tracking-tight">Frontend</h3>
+                        </div>
+
+                        <!-- Progress Bars -->
+                        <div class="space-y-6">
+                            <!-- HTML & CSS -->
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-300">HTML5 / CSS3</span>
+                                    <span class="text-sm font-bold text-brand-400">95%</span>
+                                </div>
+                                <div class="w-full bg-slate-700/50 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-brand-500 to-brand-300 h-2.5 rounded-full progress-bar transition-all duration-1000 ease-out"
+                                        style="width: 0%" data-width="95%"></div>
+                                </div>
+                            </div>
+                            <!-- Tailwind CSS -->
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-300">Tailwind CSS</span>
+                                    <span class="text-sm font-bold text-brand-400">90%</span>
+                                </div>
+                                <div class="w-full bg-slate-700/50 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-brand-500 to-brand-300 h-2.5 rounded-full progress-bar transition-all duration-1000 ease-out delay-100"
+                                        style="width: 0%" data-width="90%"></div>
+                                </div>
+                            </div>
+                            <!-- React -->
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-300">React.js</span>
+                                    <span class="text-sm font-bold text-brand-400">85%</span>
+                                </div>
+                                <div class="w-full bg-slate-700/50 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-brand-500 to-brand-300 h-2.5 rounded-full progress-bar transition-all duration-1000 ease-out delay-200"
+                                        style="width: 0%" data-width="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backend Skills -->
+                    <div class="scroll-reveal bg-slate-800/40 backdrop-blur-xl rounded-3xl p-8 border border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+                        style="transition-delay: 100ms;">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center border border-blue-500/30">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white tracking-tight">Backend</h3>
+                        </div>
+
+                        <!-- Progress Bars -->
+                        <div class="space-y-6">
+                            <!-- Node.js -->
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-300">Node.js</span>
+                                    <span class="text-sm font-bold text-blue-400">80%</span>
+                                </div>
+                                <div class="w-full bg-slate-700/50 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-blue-600 to-blue-400 h-2.5 rounded-full progress-bar transition-all duration-1000 ease-out"
+                                        style="width: 0%" data-width="80%"></div>
+                                </div>
+                            </div>
+                            <!-- Laravel -->
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-300">Laravel / PHP</span>
+                                    <span class="text-sm font-bold text-blue-400">75%</span>
+                                </div>
+                                <div class="w-full bg-slate-700/50 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-blue-600 to-blue-400 h-2.5 rounded-full progress-bar transition-all duration-1000 ease-out delay-100"
+                                        style="width: 0%" data-width="75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Database & Tools -->
+                <div class="flex flex-col gap-8">
+
+                    <!-- Database Skills -->
+                    <div class="scroll-reveal bg-slate-800/40 backdrop-blur-xl rounded-3xl p-8 border border-slate-700/50 hover:border-purple-500/50 transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+                        style="transition-delay: 200ms;">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center border border-purple-500/30">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white tracking-tight">Database</h3>
+                        </div>
+
+                        <!-- Progress Bars -->
+                        <div class="space-y-6">
+                            <!-- MySQL -->
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-300">MySQL</span>
+                                    <span class="text-sm font-bold text-purple-400">85%</span>
+                                </div>
+                                <div class="w-full bg-slate-700/50 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-purple-600 to-purple-400 h-2.5 rounded-full progress-bar transition-all duration-1000 ease-out"
+                                        style="width: 0%" data-width="85%"></div>
+                                </div>
+                            </div>
+                            <!-- MongoDB -->
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-300">MongoDB</span>
+                                    <span class="text-sm font-bold text-purple-400">70%</span>
+                                </div>
+                                <div class="w-full bg-slate-700/50 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-purple-600 to-purple-400 h-2.5 rounded-full progress-bar transition-all duration-1000 ease-out delay-100"
+                                        style="width: 0%" data-width="70%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Workflow -->
+                    <div class="scroll-reveal bg-slate-800/40 backdrop-blur-xl rounded-3xl p-8 border border-slate-700/50 hover:border-pink-500/50 transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+                        style="transition-delay: 300ms;">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center border border-pink-500/30">
+                                <svg class="w-6 h-6 text-pink-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white tracking-tight">Tools & Workflow</h3>
+                        </div>
+
+                        <!-- Pill Grid for Tools -->
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700/50 text-slate-300 text-sm font-medium hover:text-white hover:border-pink-500/50 transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M11.996 0a12 12 0 00-3.793 23.393c.6.111.822-.26.822-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.304-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.609-2.803 5.624-5.474 5.921.42.36.81 1.096.81 2.22v3.293c0 .319.192.695.801.576A12 12 0 0011.996 0z" />
+                                </svg>
+                                Git / GitHub
+                            </span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700/50 text-slate-300 text-sm font-medium hover:text-white hover:border-pink-500/50 transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-1.5 18l-5-5 1.414-1.414 3.586 3.586 7.586-7.586 1.414 1.414-9 9z" />
+                                </svg>
+                                Postman
+                            </span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700/50 text-slate-300 text-sm font-medium hover:text-white hover:border-pink-500/50 transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4 text-pink-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                                VS Code
+                            </span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700/50 text-slate-300 text-sm font-medium hover:text-white hover:border-pink-500/50 transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4 text-pink-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                                </svg>
+                                Docker
+                            </span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700/50 text-slate-300 text-sm font-medium hover:text-white hover:border-pink-500/50 transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4 text-pink-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                Figma
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Decorative Blurs for Skills section -->
+        <div class="absolute w-full h-full overflow-hidden -z-10 pointer-events-none top-0 left-0">
+            <div class="absolute top-[50%] right-[-10%] w-[30%] h-[30%] rounded-full bg-pink-500/10 blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/10 blur-[120px]">
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-8 md:px-16 z-10 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-20 scroll-reveal" style="perspective: 1000px;">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold text-white mb-4 tilt-element transition-transform duration-300 inline-block origin-bottom cursor-default">
+                    Featured <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-500">Projects</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-500 to-blue-600 rounded-full mx-auto"></div>
+                <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                    A selection of my recent works. Exploring modern web architecture, interactive design, and premium
+                    user experiences.
+                </p>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12" style="perspective: 1200px;">
+
+                <!-- Project 1 -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out h-full w-full"
+                    style="transform-style: preserve-3d; transition-delay: 100ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl rounded-[2.5rem] p-4 lg:p-6 border border-slate-700/50 hover:border-brand-500/50 transition-colors duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <!-- Glow effect -->
+                        <div
+                            class="absolute -top-20 -left-20 w-60 h-60 bg-brand-500/10 rounded-full blur-[60px] transition-all group-hover:scale-150 group-hover:bg-brand-500/20 opacity-50 pointer-events-none">
+                        </div>
+
+                        <!-- Screenshot Wrapper -->
+                        <div class="relative w-full aspect-video rounded-3xl overflow-hidden mb-8 shadow-2xl border border-slate-700/50 group-hover:border-brand-500/30 transition-colors"
+                            style="transform: translateZ(30px);">
+                            <!-- Image overlay on hover -->
+                            <div
+                                class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center backdrop-blur-sm gap-4">
+                                <a href="#"
+                                    class="px-6 py-3 rounded-full bg-brand-500 text-slate-900 font-bold hover:bg-brand-400 transition-colors shadow-lg shadow-brand-500/30 flex items-center gap-2 transform hover:scale-105">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                    Live Demo
+                                </a>
+                            </div>
+                            <!-- Screenshot Image -->
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop"
+                                alt="Project 1 Dashboard"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        </div>
+
+                        <!-- Content wrapper -->
+                        <div class="flex flex-col flex-grow px-2 pb-4" style="transform: translateZ(40px);">
+                            <div class="flex justify-between items-start mb-4 gap-4">
+                                <h3 class="text-3xl font-bold text-white tracking-tight leading-tight">FinTech Analytics
+                                    Dashboard</h3>
+                                <div class="flex gap-2">
+                                    <a href="#"
+                                        class="p-2.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:text-white hover:border-brand-500 transition-all hover:shadow-[0_0_15px_rgba(20,184,166,0.3)]">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M12 0c-6.626 0-12 5.372-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-400 font-light text-[15px] leading-relaxed mb-6 flex-grow">
+                                A comprehensive financial analytics dashboard that processes and visualizes high-volume
+                                market data in real-time. Features dark mode, customizable grid layouts, and complex
+                                data charting.
+                            </p>
+
+                            <!-- Tech Stack Pills -->
+                            <div class="flex flex-wrap gap-2 mt-auto">
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">ReactJS</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20">Tailwind
+                                    CSS</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Node.js</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out h-full w-full"
+                    style="transform-style: preserve-3d; transition-delay: 200ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl rounded-[2.5rem] p-4 lg:p-6 border border-slate-700/50 hover:border-blue-500/50 transition-colors duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <div
+                            class="absolute -top-20 -left-20 w-60 h-60 bg-blue-500/10 rounded-full blur-[60px] transition-all group-hover:scale-150 group-hover:bg-blue-500/20 opacity-50 pointer-events-none">
+                        </div>
+
+                        <div class="relative w-full aspect-video rounded-3xl overflow-hidden mb-8 shadow-2xl border border-slate-700/50 group-hover:border-blue-500/30 transition-colors"
+                            style="transform: translateZ(30px);">
+                            <div
+                                class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center backdrop-blur-sm gap-4">
+                                <a href="#"
+                                    class="px-6 py-3 rounded-full bg-blue-500 text-white font-bold hover:bg-blue-400 transition-colors shadow-lg shadow-blue-500/30 flex items-center gap-2 transform hover:scale-105">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                    Live Demo
+                                </a>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=1000&auto=format&fit=crop"
+                                alt="Project 2 Storefront"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        </div>
+
+                        <div class="flex flex-col flex-grow px-2 pb-4" style="transform: translateZ(40px);">
+                            <div class="flex justify-between items-start mb-4 gap-4">
+                                <h3 class="text-3xl font-bold text-white tracking-tight leading-tight">E-Commerce
+                                    Headless Store</h3>
+                                <div class="flex gap-2">
+                                    <a href="#"
+                                        class="p-2.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:text-white hover:border-blue-500 transition-all hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M12 0c-6.626 0-12 5.372-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-400 font-light text-[15px] leading-relaxed mb-6 flex-grow">
+                                A high-performance, fully headless digital storefront designed for scale. Seamless
+                                shopping cart integration, instant page transitions, and a custom Laravel-powered
+                                backend API engine.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mt-auto">
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Vue.js</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-red-500/10 text-red-400 border border-red-500/20">Laravel</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Tailwind
+                                    CSS</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Decorative blurs -->
+        <div class="absolute w-full h-full overflow-hidden -z-10 pointer-events-none top-0 left-0">
+            <div class="absolute top-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-brand-500/10 blur-[120px]">
+            </div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[30%] h-[30%] rounded-full bg-blue-600/10 blur-[120px]">
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-8 md:px-16 z-10 relative overflow-hidden bg-slate-900/20">
+        <div class="max-w-4xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-20 scroll-reveal" style="perspective: 1000px;">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold text-white mb-4 tilt-element transition-transform duration-300 inline-block origin-bottom cursor-default">
+                    Work <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-500">Experience</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-500 to-blue-600 rounded-full mx-auto"></div>
+                <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                    My professional journey so far. I have had the privilege to work with some amazing companies and
+                    teams.
+                </p>
+            </div>
+
+            <!-- Timeline Container -->
+            <div
+                class="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-1 before:bg-gradient-to-b before:from-brand-500/20 before:via-blue-500/20 before:to-transparent">
+
+                <!-- Experience Item 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group scroll-reveal"
+                    style="perspective: 1200px; transition-delay: 100ms;">
+                    <!-- Timeline Marker -->
+                    <div
+                        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-900 border-[3px] border-brand-500 shadow-[0_0_15px_rgba(20,184,166,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 relative">
+                        <div
+                            class="w-3 h-3 rounded-full bg-brand-400 group-hover:scale-150 transition-transform duration-500">
+                        </div>
+                        <!-- Ping animation on top marker -->
+                        <span
+                            class="absolute inset-0 rounded-full border-2 border-brand-400 animate-ping opacity-25"></span>
+                    </div>
+
+                    <!-- Content Card -->
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] tilt-element transition-transform duration-300 ease-out cursor-pointer"
+                        style="transform-style: preserve-3d;">
+                        <div
+                            class="bg-slate-800/40 backdrop-blur-xl p-6 md:p-8 rounded-[2rem] border border-slate-700/50 hover:border-brand-500/50 transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.12)] relative overflow-hidden group-hover:bg-slate-800/60">
+                            <!-- Background glow -->
+                            <div
+                                class="absolute -top-20 -right-20 w-40 h-40 bg-brand-500/10 rounded-full blur-[40px] transition-all group-hover:scale-150 group-hover:bg-brand-500/20 opacity-50 pointer-events-none">
+                            </div>
+
+                            <!-- Duration & Company Header -->
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2"
+                                style="transform: translateZ(20px);">
+                                <span
+                                    class="px-3 py-1 text-xs font-bold rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 w-fit">2023
+                                    - Present</span>
+                                <h4 class="text-sm font-semibold text-slate-300 tracking-wider uppercase">TechNova
+                                    Solutions</h4>
+                            </div>
+
+                            <!-- Role -->
+                            <h3 class="text-2xl font-bold text-white tracking-tight mb-4"
+                                style="transform: translateZ(30px);">Senior Frontend Engineer</h3>
+
+                            <!-- Achievements -->
+                            <ul class="space-y-3 text-slate-400 font-light text-[15px] leading-relaxed"
+                                style="transform: translateZ(40px);">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-brand-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Led the migration of a legacy dashboard to React 18, improving perceived load times
+                                    by 45%.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-brand-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Mentored a team of 4 junior developers and established modern component architecture
+                                    patterns.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-brand-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Implemented a comprehensive global design system using Tailwind CSS and Storybook.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group scroll-reveal"
+                    style="perspective: 1200px; transition-delay: 200ms;">
+                    <!-- Timeline Marker -->
+                    <div
+                        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-900 border-[3px] border-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 relative">
+                        <div
+                            class="w-3 h-3 rounded-full bg-blue-400 group-hover:scale-150 transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <!-- Content Card -->
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] tilt-element transition-transform duration-300 ease-out cursor-pointer"
+                        style="transform-style: preserve-3d;">
+                        <div
+                            class="bg-slate-800/40 backdrop-blur-xl p-6 md:p-8 rounded-[2rem] border border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.12)] relative overflow-hidden group-hover:bg-slate-800/60">
+                            <!-- Background glow -->
+                            <div
+                                class="absolute -top-20 -left-20 w-40 h-40 bg-blue-500/10 rounded-full blur-[40px] transition-all group-hover:scale-150 group-hover:bg-blue-500/20 opacity-50 pointer-events-none">
+                            </div>
+
+                            <!-- Duration & Company Header -->
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2"
+                                style="transform: translateZ(20px);">
+                                <span
+                                    class="px-3 py-1 text-xs font-bold rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 w-fit">2020
+                                    - 2023</span>
+                                <h4 class="text-sm font-semibold text-slate-300 tracking-wider uppercase">Creative Web
+                                    Agency</h4>
+                            </div>
+
+                            <!-- Role -->
+                            <h3 class="text-2xl font-bold text-white tracking-tight mb-4"
+                                style="transform: translateZ(30px);">UI/UX Developer</h3>
+
+                            <!-- Achievements -->
+                            <ul class="space-y-3 text-slate-400 font-light text-[15px] leading-relaxed"
+                                style="transform: translateZ(40px);">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Translated high-fidelity Figma designs into pixel-perfect, interactive web
+                                    applications.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Increased client retention rate by 20% through shipping accessible and highly
+                                    responsive projects.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Integrated complex custom animations using GSAP and Framer Motion.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group scroll-reveal"
+                    style="perspective: 1200px; transition-delay: 300ms;">
+                    <!-- Timeline Marker -->
+                    <div
+                        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-900 border-[3px] border-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 relative">
+                        <div
+                            class="w-3 h-3 rounded-full bg-purple-400 group-hover:scale-150 transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <!-- Content Card -->
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] tilt-element transition-transform duration-300 ease-out cursor-pointer"
+                        style="transform-style: preserve-3d;">
+                        <div
+                            class="bg-slate-800/40 backdrop-blur-xl p-6 md:p-8 rounded-[2rem] border border-slate-700/50 hover:border-purple-500/50 transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.12)] relative overflow-hidden group-hover:bg-slate-800/60">
+                            <!-- Background glow -->
+                            <div
+                                class="absolute -top-20 -right-20 w-40 h-40 bg-purple-500/10 rounded-full blur-[40px] transition-all group-hover:scale-150 group-hover:bg-purple-500/20 opacity-50 pointer-events-none">
+                            </div>
+
+                            <!-- Duration & Company Header -->
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2"
+                                style="transform: translateZ(20px);">
+                                <span
+                                    class="px-3 py-1 text-xs font-bold rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 w-fit">2018
+                                    - 2020</span>
+                                <h4 class="text-sm font-semibold text-slate-300 tracking-wider uppercase">Startup
+                                    Dynamics</h4>
+                            </div>
+
+                            <!-- Role -->
+                            <h3 class="text-2xl font-bold text-white tracking-tight mb-4"
+                                style="transform: translateZ(30px);">Junior Web Developer</h3>
+
+                            <!-- Achievements -->
+                            <ul class="space-y-3 text-slate-400 font-light text-[15px] leading-relaxed"
+                                style="transform: translateZ(40px);">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-purple-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Developed core database architecture and integrated RESTful APIs using Node.js and
+                                    Express.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-purple-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Maintained and updated various marketing landing pages supporting ad campaigns.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Decorative Blurs -->
+        <div class="absolute w-full h-full overflow-hidden -z-10 pointer-events-none top-0 left-0">
+            <div class="absolute top-[40%] right-[-10%] w-[30%] h-[30%] rounded-full bg-blue-500/10 blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-500/10 blur-[120px]">
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 px-8 md:px-16 z-10 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 scroll-reveal" style="perspective: 1000px;">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold text-white mb-4 tilt-element transition-transform duration-300 inline-block origin-bottom cursor-default">
+                    Academic <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-500">Background</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-500 to-blue-600 rounded-full mx-auto"></div>
+                <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                    Formal education that laid the foundation for my analytical thinking and software engineering
+                    principles.
+                </p>
+            </div>
+
+            <!-- Education Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12" style="perspective: 1200px;">
+
+                <!-- Education Card 1 -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out h-full w-full"
+                    style="transform-style: preserve-3d; transition-delay: 100ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl p-8 lg:p-10 rounded-[2rem] border border-slate-700/50 hover:border-brand-500/50 transition-all duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-slate-800/60">
+                        <!-- Background glow -->
+                        <div
+                            class="absolute -bottom-20 -right-20 w-52 h-52 bg-brand-500/10 rounded-full blur-[50px] transition-all group-hover:scale-150 group-hover:bg-brand-500/20 opacity-50 pointer-events-none">
+                        </div>
+
+                        <!-- Content -->
+                        <div class="flex flex-col h-full" style="transform: translateZ(30px);">
+                            <!-- Year Badge -->
+                            <div class="mb-6 flex justify-start">
+                                <span
+                                    class="px-4 py-1.5 text-sm font-bold rounded-full bg-slate-900/80 text-brand-400 border border-brand-500/30 group-hover:bg-brand-500/10 transition-colors shadow-inner flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    2015 - 2018
+                                </span>
+                            </div>
+
+                            <!-- Degree -->
+                            <h3 class="text-3xl font-extrabold text-white tracking-tight mb-3 leading-tight"
+                                style="transform: translateZ(20px);">Bachelor of Science in Computer Science</h3>
+
+                            <!-- College -->
+                            <div class="flex items-center gap-3 mt-auto pt-8 border-t border-slate-700/50 group-hover:border-brand-500/30 transition-colors"
+                                style="transform: translateZ(40px);">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-slate-900/80 flex items-center justify-center border border-slate-700/50 group-hover:border-brand-500/50 shadow-inner">
+                                    <svg class="w-6 h-6 text-brand-400" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                                        <path
+                                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-200">State University of Technology</h4>
+                                    <p class="text-sm font-medium text-slate-400">Graduated with Honors</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Card 2 -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out h-full w-full"
+                    style="transform-style: preserve-3d; transition-delay: 200ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl p-8 lg:p-10 rounded-[2rem] border border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-slate-800/60">
+                        <!-- Background glow -->
+                        <div
+                            class="absolute -bottom-20 -right-20 w-52 h-52 bg-blue-500/10 rounded-full blur-[50px] transition-all group-hover:scale-150 group-hover:bg-blue-500/20 opacity-50 pointer-events-none">
+                        </div>
+
+                        <!-- Content -->
+                        <div class="flex flex-col h-full" style="transform: translateZ(30px);">
+                            <!-- Year Badge -->
+                            <div class="mb-6 flex justify-start">
+                                <span
+                                    class="px-4 py-1.5 text-sm font-bold rounded-full bg-slate-900/80 text-blue-400 border border-blue-500/30 group-hover:bg-blue-500/10 transition-colors shadow-inner flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    2013 - 2015
+                                </span>
+                            </div>
+
+                            <!-- Degree -->
+                            <h3 class="text-3xl font-extrabold text-white tracking-tight mb-3 leading-tight"
+                                style="transform: translateZ(20px);">Associate Degree in Web Development</h3>
+
+                            <!-- College -->
+                            <div class="flex items-center gap-3 mt-auto pt-8 border-t border-slate-700/50 group-hover:border-blue-500/30 transition-colors"
+                                style="transform: translateZ(40px);">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-slate-900/80 flex items-center justify-center border border-slate-700/50 group-hover:border-blue-500/50 shadow-inner">
+                                    <svg class="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                                        <path
+                                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-200">Community Design College</h4>
+                                    <p class="text-sm font-medium text-slate-400">Software Engineering Track</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Decorative Blurs -->
+        <div class="absolute w-full h-full overflow-hidden -z-10 pointer-events-none top-0 left-0">
+            <div class="absolute top-[40%] right-[10%] w-[30%] h-[30%] rounded-full bg-brand-500/5 blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/5 blur-[120px]">
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 px-8 md:px-16 z-10 relative overflow-hidden bg-slate-900/40">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 scroll-reveal" style="perspective: 1000px;">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold text-white mb-4 tilt-element transition-transform duration-300 inline-block origin-bottom cursor-default">
+                    Words from <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-500">Others</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-500 to-blue-600 rounded-full mx-auto"></div>
+                <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                    Collaborating with great minds to build exceptional products. Here is what they have to say.
+                </p>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12" style="perspective: 1200px;">
+
+                <!-- Client Testimonial -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out h-full w-full"
+                    style="transform-style: preserve-3d; transition-delay: 100ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl p-8 lg:p-10 rounded-[2rem] border border-slate-700/50 hover:border-brand-500/50 transition-all duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-slate-800/60">
+                        <!-- Background glow -->
+                        <div
+                            class="absolute -top-10 -right-10 w-40 h-40 bg-brand-500/10 rounded-full blur-[40px] transition-all group-hover:scale-150 group-hover:bg-brand-500/20 opacity-50 pointer-events-none">
+                        </div>
+
+                        <!-- Decorative Quote Icon -->
+                        <div class="absolute top-6 right-8 text-slate-700/30 group-hover:text-brand-500/20 transition-colors"
+                            style="transform: translateZ(10px);">
+                            <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                            </svg>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="flex flex-col h-full relative z-10" style="transform: translateZ(30px);">
+                            <!-- Badge -->
+                            <div class="mb-8 flex justify-start">
+                                <span
+                                    class="px-3 py-1.5 text-xs font-bold rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/30 shadow-inner tracking-widest uppercase">Client
+                                    Feedback</span>
+                            </div>
+
+                            <!-- Quote -->
+                            <p class="text-slate-300 font-light text-lg md:text-xl leading-relaxed italic mb-8 flex-grow"
+                                style="transform: translateZ(40px);">
+                                "Their attention to detail and ability to translate our complex vision into a seamless
+                                user experience was incredible. We saw a 40% increase in user engagement within the
+                                first month of launching the new platform."
+                            </p>
+
+                            <!-- Author User -->
+                            <div class="flex items-center gap-4 mt-auto pt-6 border-t border-slate-700/50 group-hover:border-brand-500/30 transition-colors"
+                                style="transform: translateZ(50px);">
+                                <div
+                                    class="w-14 h-14 rounded-full overflow-hidden border-2 border-slate-600 group-hover:border-brand-500 transition-colors relative">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop"
+                                        alt="Client Portrait" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">James Sterling</h4>
+                                    <p class="text-sm font-medium text-brand-400">CEO at FutureTech</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Testimonial -->
+                <div class="tilt-element scroll-reveal transition-transform duration-300 ease-out h-full w-full"
+                    style="transform-style: preserve-3d; transition-delay: 200ms;">
+                    <div
+                        class="bg-slate-800/40 backdrop-blur-xl p-8 lg:p-10 rounded-[2rem] border border-slate-700/50 hover:border-purple-500/50 transition-all duration-500 h-full flex flex-col relative overflow-hidden group shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-slate-800/60">
+                        <!-- Background glow -->
+                        <div
+                            class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500/10 rounded-full blur-[40px] transition-all group-hover:scale-150 group-hover:bg-purple-500/20 opacity-50 pointer-events-none">
+                        </div>
+
+                        <!-- Decorative Quote Icon -->
+                        <div class="absolute top-6 right-8 text-slate-700/30 group-hover:text-purple-500/20 transition-colors"
+                            style="transform: translateZ(10px);">
+                            <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                            </svg>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="flex flex-col h-full relative z-10" style="transform: translateZ(30px);">
+                            <!-- Badge -->
+                            <div class="mb-8 flex justify-start">
+                                <span
+                                    class="px-3 py-1.5 text-xs font-bold rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/30 shadow-inner tracking-widest uppercase">Team
+                                    Feedback</span>
+                            </div>
+
+                            <!-- Quote -->
+                            <p class="text-slate-300 font-light text-lg md:text-xl leading-relaxed italic mb-8 flex-grow"
+                                style="transform: translateZ(40px);">
+                                "Working alongside them has been fantastic. They consistently bring innovative solutions
+                                to the table and elevate the entire engineering team with their focus on performance and
+                                exceptionally clean code."
+                            </p>
+
+                            <!-- Author User -->
+                            <div class="flex items-center gap-4 mt-auto pt-6 border-t border-slate-700/50 group-hover:border-purple-500/30 transition-colors"
+                                style="transform: translateZ(50px);">
+                                <div
+                                    class="w-14 h-14 rounded-full overflow-hidden border-2 border-slate-600 group-hover:border-purple-500 transition-colors relative">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop"
+                                        alt="Colleague Portrait" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Sarah Jenkins</h4>
+                                    <p class="text-sm font-medium text-purple-400">Lead Tech Architect</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Decorative Blurs -->
+        <div class="absolute w-full h-full overflow-hidden -z-10 pointer-events-none top-0 left-0">
+            <div class="absolute top-[20%] left-[10%] w-[30%] h-[30%] rounded-full bg-purple-500/10 blur-[120px]"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-8 md:px-16 z-10 relative overflow-hidden bg-slate-900/60 flex-col">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 scroll-reveal" style="perspective: 1000px;">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold text-white mb-4 tilt-element transition-transform duration-300 inline-block origin-bottom cursor-default">
+                    Get In <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-500">Touch</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-500 to-blue-600 rounded-full mx-auto"></div>
+                <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                    Have a question or want to work together? Drop me a message!
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Contact Info Cards -->
+                <div class="w-full lg:w-1/3 flex flex-col gap-6 scroll-reveal" style="transition-delay: 100ms;">
+                    <!-- Email -->
+                    <a href="mailto:hello@example.com"
+                        class="tilt-element group p-6 rounded-3xl bg-slate-800/40 backdrop-blur-xl border border-slate-700/50 hover:border-brand-500/50 transition-all duration-300 flex items-center gap-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <div
+                            class="w-14 h-14 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-400 group-hover:bg-brand-500 group-hover:text-slate-900 transition-colors">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-400">Email</p>
+                            <h4
+                                class="text-lg font-bold text-white group-hover:text-brand-400 transition-colors break-all">
+                                hello@example.com</h4>
+                        </div>
+                    </a>
+
+                    <!-- Phone -->
+                    <a href="tel:+1234567890"
+                        class="tilt-element group p-6 rounded-3xl bg-slate-800/40 backdrop-blur-xl border border-slate-700/50 hover:border-blue-500/50 transition-all duration-300 flex items-center gap-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <div
+                            class="w-14 h-14 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-500 group-hover:text-slate-900 transition-colors">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-400">Phone</p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">+1
+                                (234) 567-890</h4>
+                        </div>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="#"
+                        class="tilt-element group p-6 rounded-3xl bg-slate-800/40 backdrop-blur-xl border border-slate-700/50 hover:border-purple-500/50 transition-all duration-300 flex items-center gap-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <div
+                            class="w-14 h-14 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:bg-purple-500 group-hover:text-slate-900 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-400">LinkedIn</p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">
+                                in/yourprofile</h4>
+                        </div>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="#"
+                        class="tilt-element group p-6 rounded-3xl bg-slate-800/40 backdrop-blur-xl border border-slate-700/50 hover:border-pink-500/50 transition-all duration-300 flex items-center gap-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                        <div
+                            class="w-14 h-14 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400 group-hover:bg-pink-500 group-hover:text-slate-900 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-400">GitHub</p>
+                            <h4 class="text-lg font-bold text-white group-hover:text-pink-400 transition-colors">
+                                github/yourhandle</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="w-full lg:w-2/3 scroll-reveal" style="transition-delay: 200ms;">
+                    <form
+                        class="bg-slate-800/40 backdrop-blur-xl p-8 lg:p-10 rounded-[2rem] border border-slate-700/50 shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex flex-col gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label for="name" class="text-sm font-semibold text-slate-300 ml-1">Your Name</label>
+                                <input type="text" id="name" placeholder="John Doe"
+                                    class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-5 py-4 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all font-light">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label for="email" class="text-sm font-semibold text-slate-300 ml-1">Your Email</label>
+                                <input type="email" id="email" placeholder="john@example.com"
+                                    class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-5 py-4 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all font-light">
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="subject" class="text-sm font-semibold text-slate-300 ml-1">Subject</label>
+                            <input type="text" id="subject" placeholder="Project Inquiry"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-5 py-4 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all font-light">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="message" class="text-sm font-semibold text-slate-300 ml-1">Message</label>
+                            <textarea id="message" rows="5" placeholder="Tell me about your project..."
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-5 py-4 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all resize-none font-light"></textarea>
+                        </div>
+                        <button type="button"
+                            class="mt-4 w-full py-4 rounded-xl bg-gradient-to-r from-brand-500 to-blue-600 text-slate-900 font-bold text-lg hover:from-brand-400 hover:to-blue-500 transition-all shadow-lg shadow-brand-500/25 flex items-center justify-center gap-3 transform hover:-translate-y-1">
+                            Send Message
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Blurs -->
+        <div class="absolute w-full h-full overflow-hidden -z-10 pointer-events-none top-0 left-0">
+            <div class="absolute bottom-[-10%] right-[10%] w-[30%] h-[30%] rounded-full bg-brand-500/10 blur-[120px]">
+            </div>
+            <div class="absolute top-[20%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/5 blur-[120px]"></div>
+        </div>
+    </section>
+
+    <!-- 3D Tilt Script & Scroll Animations -->
+    <script>
+        // --- 3D Tilt Animation ---
+        const tiltElements = document.querySelectorAll('.tilt-element, #tilt-wrapper');
+
+        tiltElements.forEach(tiltWrapper => {
+            tiltWrapper.addEventListener('mousemove', (e) => {
+                const rect = tiltWrapper.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                // Calculate rotation limits based on element
+                const limit = tiltWrapper.id === 'tilt-wrapper' ? 15 : 10;
+
+                const rotateX = ((y - centerY) / centerY) * -limit;
+                const rotateY = ((x - centerX) / centerX) * limit;
+
+                tiltWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            tiltWrapper.addEventListener('mouseleave', () => {
+                tiltWrapper.style.transform = `rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // --- Intersection Observer for Scroll Animations ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-12');
+
+                    // Trigger progress bars inside if they exist
+                    const progressBars = entry.target.querySelectorAll('.progress-bar');
+                    if (progressBars.length > 0) {
+                        setTimeout(() => {
+                            progressBars.forEach(bar => {
+                                bar.style.width = bar.getAttribute('data-width');
+                            });
+                        }, 300); // Small delay so the card reveals first
+                    }
+
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        // Select elements with 'scroll-reveal' class
+        document.querySelectorAll('.scroll-reveal').forEach((el) => {
+            // Set initial state
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-12');
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
